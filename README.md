@@ -93,6 +93,15 @@ npm run build
 npx wrangler pages deploy dist
 ```
 
-`wrangler.toml`, `public/_headers` (immutable caching for hashed assets) and `public/_redirects` are configured.
+Or connect the repo in the Cloudflare Pages dashboard with **Build command** `npm run build` and
+**Build output directory** `dist` (Node 22 is pinned by `.nvmrc`).
+
+`wrangler.toml` declares `pages_build_output_dir = "./dist"`, which is what marks this as a **Pages**
+project. Do not add an `[assets]` block — that switches wrangler into Workers mode and the URL will
+serve the default Worker `Hello World!` page instead of the site. Full walkthrough, including how to
+verify a deployment really contains the build: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+`public/_headers` (immutable caching for hashed assets, nosniff, referrer/permissions policy) and
+`public/_redirects` (SPA fallback) are copied into `dist/` by Vite and picked up automatically.
 
 Full details, file list and known limitations: [`docs/IMPLEMENTATION_REPORT.md`](docs/IMPLEMENTATION_REPORT.md).
