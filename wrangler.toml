@@ -1,11 +1,13 @@
-# Cloudflare Pages / Workers static assets deployment.
-# Build:  npm run build      Output: dist/
-# Deploy: npx wrangler pages deploy dist   (or `npx wrangler deploy` for Workers static assets)
+
+# Cloudflare Workers static assets deployment
+# Build: npm run build
+# Output: dist/
+# Deploy: npx wrangler deploy
+
 name = "apex-auto-workshop"
 compatibility_date = "2026-01-01"
-pages_build_output_dir = "dist"
 
 [assets]
 directory = "./dist"
-binding = "ASSETS"
+binding = "STATIC_ASSETS"
 not_found_handling = "single-page-application"
