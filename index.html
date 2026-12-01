@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>APEX AUTO — Precision Repair Workshop | Ahmedabad</title>
+<meta name="description" content="Cinematic automotive repair workshop. Engine, brakes, suspension, diagnostics & maintenance. Book your service today." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#booking">Skip to booking</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="topnav">
+  <a class="brand" href="#hero"><span class="brand-mark">A</span> APEX<span>AUTO</span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#services">Services</a><a href="#gallery">Results</a><a href="#equipment">Workshop</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-ghost" href="tel:+919876543210">Call</a>
+    <a class="btn btn-solid" href="#booking">Book Service</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a><a href="#gallery">Results</a><a href="#equipment">Workshop</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a><a href="#booking">Book Service</a>
+</div>
+
+<!-- ============ HERO / 3D ============ -->
+<section class="hero" id="hero" aria-label="Cinematic workshop reveal">
+  <noscript><style>.hero-loader{display:none!important}#heroFallback{display:grid!important}#heroFallback[hidden]{display:grid!important}</style></noscript>
+  <div class="hero-canvas-wrap" id="canvasWrap">
+    <canvas id="webgl" aria-label="Interactive 3D workshop scene"></canvas>
+    <div class="hero-fallback" id="heroFallback" hidden>
+      <div class="fallback-card">
+        <p class="eyebrow">WebGL unavailable</p>
+        <h2>Your workshop experience needs WebGL.</h2>
+        <p>Booking and contact still work below — no 3D or JavaScript required.</p>
+        <a class="btn btn-solid" href="#booking">Book Service</a>
+      </div>
+    </div>
+    <div class="hero-loader" id="heroLoader">
+      <div class="loader-in">
+        <div class="loader-ring"></div>
+        <p>Preparing workshop</p>
+      </div>
+    </div>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="hero-ui">
+    <p class="eyebrow light" id="heroEyebrow">Precision Repair Workshop — Ahmedabad</p>
+    <h1 class="hero-title"><span id="line1">DRIVE IN.</span><br><span id="line2">DRIVE OUT</span> <em id="line3">PERFECT.</em></h1>
+    <p class="hero-sub" id="heroSub">Real-time 3D workshop. Scroll to lift the cover, fire the lights and walk the floor.</p>
+    <div class="hero-actions" id="heroActions">
+      <a class="btn btn-solid btn-lg" href="#booking">Book Appointment</a>
+      <a class="btn btn-ghost btn-lg" href="#services">Explore Services</a>
+    </div>
+    <div class="hero-hint" id="heroHint"><span class="mouse"></span> Scroll to reveal</div>
+    <div class="hero-stats" id="heroStats">
+      <div><strong>12k+</strong><span>Repairs done</span></div>
+      <div><strong>4.9★</strong><span>Customer rating</span></div>
+      <div><strong>24h</strong><span>Turnaround*</span></div>
+    </div>
+  </div>
+  <div class="scroll-progress"><span id="progressBar"></span></div>
+</section>
+<div class="hero-spacer" id="heroSpacer"></div>
+
+<!-- ============ INTRO ============ -->
+<section class="section intro" id="intro">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow">The Workshop</p>
+      <h2>Where machines are <em>understood</em>, not just fixed.</h2>
+      <p class="lead">A dark, precise, obsessive workshop. Every lift, scanner and torque wrench earns its place. We diagnose first, repair once, and road-test every car before it leaves.</p>
+      <ul class="ticks">
+        <li>OEM & performance parts, warranty-backed</li>
+        <li>Transparent estimates before work begins</li>
+        <li>Photo updates sent to your phone</li>
+      </ul>
+      <a class="btn btn-solid" href="#booking">Get an Estimate</a>
+    </div>
+    <div class="intro-panel">
+      <img class="panel-img" src="/assets/workshop-hero.jpg" width="1376" height="768" loading="lazy" alt="The workshop floor: a car raised on a hydraulic lift under overhead spotlights">
+      <div class="panel-row"><span>Est.</span><strong>2012</strong></div>
+      <div class="panel-row"><span>Technicians</span><strong>14 certified</strong></div>
+      <div class="panel-row"><span>Bays</span><strong>6 lifts</strong></div>
+      <div class="panel-row"><span>Warranty</span><strong>12 months</strong></div>
+      <p class="fineprint">*Express turnaround for diagnostics & maintenance. Major repairs quoted on inspection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2>Five crafts. <em>One standard.</em></h2>
+    <div class="cards">
+      <article class="card" data-service="Engine Repair"><span class="card-num">01</span><h3>Engine Repair</h3><p>Rebuilds, head gaskets, timing, turbos & performance tuning with dyno verification.</p><span class="card-meta">From ₹4,999 · 2–5 days</span><a href="#booking" class="card-link">Book →</a></article>
+      <article class="card" data-service="Brake Repair"><span class="card-num">02</span><h3>Brake Repair</h3><p>Pads, discs, ABS modules, brake bleeding & pedal-feel calibration.</p><span class="card-meta">From ₹1,499 · Same day</span><a href="#booking" class="card-link">Book →</a></article>
+      <article class="card" data-service="Suspension Repair"><span class="card-num">03</span><h3>Suspension Repair</h3><p>Shocks, bushings, alignment & corner-weight setup for road or track.</p><span class="card-meta">From ₹2,499 · 1–2 days</span><a href="#booking" class="card-link">Book →</a></article>
+      <article class="card" data-service="Vehicle Diagnostics"><span class="card-num">04</span><h3>Vehicle Diagnostics</h3><p>Dealer-level scanning, fault tracing, ECU coding & battery health reports.</p><span class="card-meta">From ₹799 · 1 hour</span><a href="#booking" class="card-link">Book →</a></article>
+      <article class="card" data-service="General Maintenance"><span class="card-num">05</span><h3>General Maintenance</h3><p>Oil, filters, tyres, AC service & 40-point health checks.</p><span class="card-meta">From ₹1,999 · Same day</span><a href="#booking" class="card-link">Book →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section alt" id="gallery">
+  <div class="wrap">
+    <p class="eyebrow">Before / After</p>
+    <h2>Proof, not promises.</h2>
+    <p class="lead">Drag the handle to compare. Every job leaves with a road test and a photo report.</p>
+    <div class="compare" id="compare">
+      <div class="compare-after">
+        <span class="tag">AFTER</span>
+        <img src="/assets/brake-detail.jpg" width="1408" height="768" alt="Brake assembly after overhaul: new pads, machined disc, refinished caliper">
+      </div>
+      <div class="compare-before" id="compareBefore">
+        <span class="tag">BEFORE</span>
+        <img src="/assets/brake-detail.jpg" width="1408" height="768" alt="The same brake assembly before the overhaul, worn and corroded" class="graded">
+      </div>
+      <div class="compare-handle" id="compareHandle" role="slider" aria-label="Before and after comparison" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    </div>
+    <p class="fineprint compare-note">Illustrative comparison — the “before” panel is a graded copy of the same reference image. Swap in paired photos of your own jobs at any time.</p>
+    <div class="gallery-grid">
+      <figure><img src="/assets/engine-bay.jpg" width="1408" height="768" loading="lazy" alt="Engine bay mid-rebuild under a work lamp"><figcaption>Full engine rebuild — dyno verified</figcaption></figure>
+      <figure><img src="/assets/lift-bay.jpg" width="1408" height="768" loading="lazy" alt="Car on a scissor lift with 3D wheel alignment targets"><figcaption>Suspension setup — 3D laser aligned</figcaption></figure>
+      <figure><img src="/assets/brake-detail.jpg" width="1408" height="768" loading="lazy" alt="New brake pads and machined disc on a hub"><figcaption>Brake overhaul — road tested before handover</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EQUIPMENT ============ -->
+<section class="section" id="equipment">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow">Equipment & Technology</p>
+      <h2>Dealer tools. <em>Independent hands.</em></h2>
+      <ul class="equip">
+        <li><strong>Dealer-level scanners</strong><span>All makes, ECU coding & adaptations</span></li>
+        <li><strong>2-post & scissor lifts</strong><span>Up to 5-tonne capacity, 6 bays</span></li>
+        <li><strong>3D wheel alignment</strong><span>Sub-millimetre measurement</span></li>
+        <li><strong>Dyno & battery testers</strong><span>Performance and health verification</span></li>
+      </ul>
+    </div>
+    <div class="equip-visual" aria-hidden="true">
+      <img src="/assets/lift-bay.jpg" width="1408" height="768" loading="lazy" alt="Alignment and suspension bay with scissor lift">
+      <p>Photograph placeholder. A lift GLB can replace this panel — see docs/ASSET_MANIFEST.md.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section alt" id="reviews">
+  <div class="wrap">
+    <p class="eyebrow">Customer Reviews</p>
+    <h2>Drivers talk.</h2>
+    <div class="reviews">
+      <blockquote><p>“They found an intermittent fault two other garages missed. Fixed once, charged fairly.”</p><footer>— Priya S., Swift owner</footer></blockquote>
+      <blockquote><p>“Photo updates at every stage. Car back same day with a road-test report.”</p><footer>— Arjun M., Creta owner</footer></blockquote>
+      <blockquote><p>“Brakes feel factory-new. Transparent estimate, no upsell.”</p><footer>— Vikram R., City owner</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="section booking" id="booking">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow">Appointment Booking</p>
+      <h2>Book your bay.</h2>
+      <p class="lead">Pick a service and time. We confirm by call/WhatsApp within 30 minutes during workshop hours.</p>
+      <div class="contact-quick">
+        <a href="tel:+919876543210">📞 +91 98765 43210</a>
+        <a href="mailto:service@apexauto.example">✉️ service@apexauto.example</a>
+        <span>🕘 Mon–Sat 9 AM – 8 PM</span>
+      </div>
+      <div class="booking-status" id="bookingStatus" role="status" aria-live="polite"></div>
+    </div>
+    <form class="form" id="bookingForm" novalidate>
+      <label>Full name<input name="name" required autocomplete="name" placeholder="Your name"></label>
+      <label>Phone<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91 ..."></label>
+      <label>Vehicle (make & model)<input name="vehicle" required placeholder="e.g. Hyundai Creta 2021"></label>
+      <label>Service
+        <select name="service" required>
+          <option value="">Select a service…</option>
+          <option>Engine Repair</option><option>Brake Repair</option><option>Suspension Repair</option><option>Vehicle Diagnostics</option><option>General Maintenance</option>
+        </select>
+      </label>
+      <label>Preferred date<input name="date" type="date" required></label>
+      <label>Notes<textarea name="notes" rows="3" placeholder="Symptoms, noises, warning lights…"></textarea></label>
+      <button class="btn btn-solid btn-lg" type="submit">Request Appointment</button>
+      <p class="fineprint">No payment now. We confirm availability first. Your request is stored on this device until a backend is connected.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACT / LOCATION ============ -->
+<section class="section" id="contact">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow">Contact & Location</p>
+      <h2>Find the workshop.</h2>
+      <address>
+        Apex Auto Workshop<br>Plot 42, GIDC Industrial Estate,<br>Ahmedabad, Gujarat 382445
+      </address>
+      <p><a href="tel:+919876543210">+91 98765 43210</a> · <a href="mailto:service@apexauto.example">service@apexauto.example</a></p>
+      <a class="btn btn-ghost" href="https://maps.google.com/?q=GIDC+Industrial+Estate+Ahmedabad" target="_blank" rel="noopener">Get Directions ↗</a>
+    </div>
+    <div class="map-frame">
+      <iframe title="Workshop location map" loading="lazy" src="https://www.google.com/maps?q=GIDC%20Industrial%20Estate%20Ahmedabad&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span>© 2026 Apex Auto Workshop, Ahmedabad.</span>
+    <span>Real-time WebGL hero · Cloth & smoke simulated in-browser</span>
+    <a href="#topnav">Back to top ↑</a>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
