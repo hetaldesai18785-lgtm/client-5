@@ -1,7 +1,26 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# CLOUDFLARE PAGES project — Git integration with GitHub.
+#
+# `pages_build_output_dir` is the key that marks this repo as a Pages project.
+#
+# ⚠ Do NOT add an "assets" table here. That switches wrangler into
+#   "Workers with static assets" mode, which is how this site ended up serving
+#   the default Cloudflare Worker "Hello World!" page instead of the build.
+#
+# SPA fallback and cache headers are handled by `public/_redirects` and
+# `public/_headers`, which Vite copies into `dist/` — no `not_found_handling`
+# key is needed on Pages.
+#
+# Dashboard values (Pages project → Settings → Builds & deployments) MUST be:
+#   Build command           →  npm run build
+#   Build output directory  →  dist
+#   Root directory          →  /
+#   Node version            →  22   (provided by .nvmrc, or NODE_VERSION env var)
+#
+# Manual deploy instead of Git integration:
+#   npm run build && npx wrangler pages deploy dist
+# ─────────────────────────────────────────────────────────────────────────────
 
 name = "apex-auto-workshop"
 compatibility_date = "2026-12-01"
-
-[assets]
-directory = "./dist"
-not_found_handling = "single-page-application"
+pages_build_output_dir = "./dist"
