@@ -1,0 +1,23 @@
+{
+  "name": "client-5-automotive-repair",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "node tests/booking.test.mjs && node tests/cloth.test.mjs && node tests/scene.test.mjs && node tests/scene-contract.test.mjs && npm run test:ui && npm run test:rm",
+    "test:ui": "node --import ./tests/register-hooks.mjs tests/ui.test.mjs",
+    "test:rm": "node --import ./tests/register-hooks.mjs tests/ui-reduced-motion.test.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.14",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "vite": "^5.4.0"
+  }
+}
