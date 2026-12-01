@@ -113,7 +113,7 @@ tests/scene.test.mjs       14 tests — car graph/materials/proportions, lightin
 tests/scene-contract.test.mjs  8 tests — DOM/JS contract, sections, smoke buffers & shaders
 docs/ASSET_MANIFEST.md     Asset list, formats, status, licences, GLB integration steps
 docs/IMPLEMENTATION_REPORT.md  This file
-public/_headers, _redirects    Cloudflare caching + SPA routing
+public/_headers            Cloudflare caching + security headers (Workers-compatible)
 public/assets/*.jpg        AI-generated placeholder photography (labelled as such in the UI)
 vite.config.js             Dev/preview host config (0.0.0.0, allowedHosts for proxied previews)
 wrangler.toml              Cloudflare Pages / Workers static-assets deploy config
@@ -150,7 +150,7 @@ dist/assets/index.css      11.37 kB │ gzip:   3.26 kB
 dist/assets/index.js      147.02 kB │ gzip:  55.29 kB   ← UI, booking, GSAP, Lenis (first paint)
 dist/assets/scene.js      496.59 kB │ gzip: 126.62 kB   ← lazy: Three.js + 3D hero
 
-npm run preview → HTTP 200 for /, every JS/CSS chunk, all four images, _headers, _redirects;
+npm run preview → HTTP 200 for /, every JS/CSS chunk, all four images and _headers;
                   200 with a foreign proxied Host header (preview-host compatible)
 ```
 
@@ -210,8 +210,9 @@ scroll feel, and Android touch behaviour. All of these are parameterised in one 
 
 ```bash
 npm run build
-npx wrangler pages deploy dist      # Pages
-# or: npx wrangler deploy           # Workers static assets (uses wrangler.toml)
+npx wrangler deploy                 # Workers static assets (what Workers Builds runs)
 ```
-Build command `npm run build`, output `dist`, Node 22. `_headers` caches hashed assets immutably and
-adds nosniff/referrer/permissions-policy; `_redirects` keeps the SPA route intact.
+Build command `npm run build`, deploy command `npx wrangler deploy`, output `dist`, Node pinned to 22
+by `.nvmrc`. `_headers` caches hashed assets immutably and adds nosniff/referrer/permissions-policy.
+SPA fallback is `not_found_handling = "single-page-application"` in `wrangler.toml` — a `_redirects`
+rewrite is **not** used because Workers reject `/* → /index.html 200` as an infinite loop.

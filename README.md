@@ -86,22 +86,39 @@ Everything 3D is procedural today — no external GLB/HDR is required. Drop lice
 `public/assets/` and follow [`docs/ASSET_MANIFEST.md`](docs/ASSET_MANIFEST.md).
 Photographs in the content sections are AI-generated placeholders and are labelled as such in the UI.
 
-## Deploy (Cloudflare)
+## Deploy (Cloudflare Workers Builds)
+
+The connected Cloudflare build runs `npm run build` then `npx wrangler deploy` — this is a
+**Worker with static assets**, not Cloudflare Pages. The two use different config keys.
+
+```toml
+name = "client-5"                # must match the Worker Workers Builds deploys
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+```
+
+Two things that will silently break the deploy:
+
+- **Do not add `public/_redirects` containing `/*  /index.html  200`.** That is the *Pages* SPA
+  fallback; Workers reject it as an infinite loop (code 100324) and every deploy fails, leaving the
+  URL serving whatever was last deployed. On Workers, SPA fallback is `not_found_handling` above.
+- **Do not add `pages_build_output_dir`** — it marks the repo as a Pages project and conflicts with
+  `wrangler deploy`.
+
+`public/_headers` (immutable caching for hashed assets, nosniff, referrer/permissions policy) *is*
+supported by Workers assets and is copied into `dist/` by Vite. `.nvmrc` pins Node 22.
+
+Manual deploy:
 
 ```bash
 npm run build
-npx wrangler pages deploy dist
+npx wrangler deploy
 ```
 
-Or connect the repo in the Cloudflare Pages dashboard with **Build command** `npm run build` and
-**Build output directory** `dist` (Node 22 is pinned by `.nvmrc`).
-
-`wrangler.toml` declares `pages_build_output_dir = "./dist"`, which is what marks this as a **Pages**
-project. Do not add an `[assets]` block — that switches wrangler into Workers mode and the URL will
-serve the default Worker `Hello World!` page instead of the site. Full walkthrough, including how to
-verify a deployment really contains the build: [`docs/DEPLOY.md`](docs/DEPLOY.md).
-
-`public/_headers` (immutable caching for hashed assets, nosniff, referrer/permissions policy) and
-`public/_redirects` (SPA fallback) are copied into `dist/` by Vite and picked up automatically.
+Full walkthrough, the exact dashboard fields, how to verify a deploy actually landed, and the
+`npm audit` note: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 Full details, file list and known limitations: [`docs/IMPLEMENTATION_REPORT.md`](docs/IMPLEMENTATION_REPORT.md).
