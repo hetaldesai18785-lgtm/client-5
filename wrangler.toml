@@ -1,26 +1,25 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# CLOUDFLARE PAGES project — Git integration with GitHub.
+# CLOUDFLARE WORKERS — static-assets-only Worker, deployed by Workers Builds.
 #
-# `pages_build_output_dir` is the key that marks this repo as a Pages project.
+# The connected build runs:  npm run build   then   npx wrangler deploy
 #
-# ⚠ Do NOT add an "assets" table here. That switches wrangler into
-#   "Workers with static assets" mode, which is how this site ended up serving
-#   the default Cloudflare Worker "Hello World!" page instead of the build.
+# `name` MUST match the Worker that Workers Builds deploys ("client-5").
+# If it differs, wrangler overrides it, warns, and Cloudflare opens an
+# unsolicited pull request to "fix" the mismatch.
 #
-# SPA fallback and cache headers are handled by `public/_redirects` and
-# `public/_headers`, which Vite copies into `dist/` — no `not_found_handling`
-# key is needed on Pages.
+# SPA fallback lives HERE (`not_found_handling`), not in a `_redirects` file.
+# Workers rejects `/*  /index.html  200` in `_redirects` as an infinite loop
+# (code 100324) because the rewrite target re-matches the same rule.
 #
-# Dashboard values (Pages project → Settings → Builds & deployments) MUST be:
-#   Build command           →  npm run build
-#   Build output directory  →  dist
-#   Root directory          →  /
-#   Node version            →  22   (provided by .nvmrc, or NODE_VERSION env var)
+# `public/_headers` IS supported by Workers assets and is kept.
 #
-# Manual deploy instead of Git integration:
-#   npm run build && npx wrangler pages deploy dist
+# Do NOT add `pages_build_output_dir` — that marks the repo as a Pages project
+# and conflicts with the Workers deploy this build actually performs.
 # ─────────────────────────────────────────────────────────────────────────────
 
-name = "apex-auto-workshop"
+name = "client-5"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "./dist"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
